@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>titiktemu | Jasa konsultasi statistika</title>
+    <meta
+      name="description"
+      content="Jasa analisis data, konsultasi statistika, survei, dan pembuatan program. Lihat daftar harga dan hitung estimasi biayanya."
+    />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/ikon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <a class="lompat" href="#utama">Langsung ke isi</a>
+
+    <header class="kepala">
+      <div class="wadah kepala-isi">
+        <a class="logo" href="#utama">
+          <img
+            src="img/logo.png"
+            width="900"
+            height="281"
+            alt="titik temu, where data meets decisions"
+          />
+        </a>
+        <nav aria-label="Menu utama">
+          <a href="#harga">Harga</a>
+          <a href="#paket">Paket</a>
+          <a href="#ketentuan">Ketentuan</a>
+          <a class="tombol tombol-kecil" href="#kalkulator">Hitung biaya</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="utama">
+      <section class="pembuka">
+        <div class="wadah pembuka-isi">
+          <div>
+            <h1>Tempat data dan pertanyaan Anda bertemu jawaban</h1>
+            <p class="lead">
+              Bantuan analisis statistik, konsultasi, survei, dan pembuatan
+              program untuk skripsi, tesis, riset, dan usaha. Biayanya bisa Anda
+              hitung sendiri sebelum bertanya.
+            </p>
+            <div class="aksi">
+              <a class="tombol" href="#kalkulator">Hitung biaya</a>
+              <a class="tombol tombol-garis" href="#harga"
+                >Lihat daftar harga</a
+              >
+            </div>
+            <p class="kecil">Konsultasi awal 15 sampai 30 menit gratis.</p>
+          </div>
+
+          <figure class="grafik">
+            <svg
+              id="plot"
+              viewBox="0 0 440 340"
+              role="img"
+              aria-label="Diagram pencar dengan garis regresi yang melewati titik rata-rata"
+            ></svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="bagian" id="harga">
+        <div class="wadah">
+          <h2>Daftar harga</h2>
+          <p class="pengantar">
+            Harga berupa rentang karena tergantung tingkat kesulitan. Angka
+            pasti disepakati setelah konsultasi awal.
+          </p>
+          <div class="tab" role="tablist" aria-label="Jenis layanan">
+            <button
+              type="button"
+              role="tab"
+              id="tab-analisis"
+              aria-controls="panel-harga"
+              data-layanan="analisis"
+            >
+              Analisis
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-konsultasi"
+              aria-controls="panel-harga"
+              data-layanan="konsultasi"
+            >
+              Konsultasi
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-survei"
+              aria-controls="panel-harga"
+              data-layanan="survei"
+            >
+              Survei
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-program"
+              aria-controls="panel-harga"
+              data-layanan="program"
+            >
+              Program
+            </button>
+          </div>
+          <div id="panel-harga" role="tabpanel" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section class="bagian bagian-grid" id="kalkulator">
+        <div class="wadah">
+          <h2>Hitung biaya</h2>
+          <p class="pengantar">
+            Atur isian, tambahkan ke estimasi, lalu ulangi kalau Anda butuh
+            lebih dari satu layanan.
+          </p>
+
+          <div class="hitung">
+            <form id="form-hitung" novalidate>
+              <fieldset class="pilih-layanan">
+                <legend>Layanan</legend>
+                <div class="segmen">
+                  <label
+                    ><input
+                      type="radio"
+                      name="layanan"
+                      value="analisis"
+                      checked
+                    /><span>Analisis</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="layanan"
+                      value="konsultasi"
+                    /><span>Konsultasi</span></label
+                  >
+                  <label
+                    ><input type="radio" name="layanan" value="survei" /><span
+                      >Survei</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="layanan" value="program" /><span
+                      >Program</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+
+              <div id="isian"></div>
+
+              <div class="hasil-item" aria-live="polite">
+                <h3>Biaya layanan ini</h3>
+                <p class="angka-besar" id="harga-item"></p>
+                <ul class="rincian" id="rincian-item"></ul>
+                <div id="catatan-item"></div>
+                <button type="submit" class="tombol" id="tombol-tambah">
+                  Tambahkan ke estimasi
+                </button>
+              </div>
+            </form>
+
+            <aside
+              class="ringkasan"
+              id="ringkasan"
+              aria-labelledby="judul-ringkasan"
+            >
+              <h3 id="judul-ringkasan">Estimasi Anda</h3>
+              <p class="kosong" id="kosong">
+                Belum ada layanan. Atur isian, lalu tekan "Tambahkan ke
+                estimasi".
+              </p>
+              <dl id="total-utama" aria-live="polite"></dl>
+              <ol id="daftar-item"></ol>
+
+              <fieldset class="opsi-proyek">
+                <legend>Berlaku untuk seluruh proyek</legend>
+                <div id="opsi-proyek"></div>
+              </fieldset>
+
+              <dl id="angka-total"></dl>
+              <p class="kecil">
+                Estimasi, bukan tagihan. Data yang sangat besar atau berantakan
+                bisa menambah biaya.
+              </p>
+              <div class="aksi">
+                <button type="button" class="tombol" id="salin" disabled>
+                  Salin estimasi
+                </button>
+                <a
+                  class="tombol tombol-garis"
+                  id="kirim-wa"
+                  target="_blank"
+                  rel="noopener"
+                  hidden
+                  >Kirim lewat WhatsApp</a
+                >
+                <a class="tombol tombol-garis" id="kirim-email" hidden
+                  >Kirim lewat email</a
+                >
+              </div>
+              <p class="status" id="status-salin" role="status"></p>
+              <textarea
+                id="teks-salin"
+                readonly
+                hidden
+                rows="8"
+                aria-label="Teks estimasi untuk disalin"
+              ></textarea>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="bagian" id="paket">
+        <div class="wadah">
+          <div class="paket">
+            <div>
+              <h2 id="nama-paket"></h2>
+              <ul id="isi-paket"></ul>
+            </div>
+            <form id="form-paket" novalidate>
+              <p class="angka-besar" id="harga-paket" aria-live="polite"></p>
+              <p id="banding-paket"></p>
+              <div id="isian-paket"></div>
+              <p class="galat" id="galat-paket" role="alert"></p>
+              <button type="submit" class="tombol" id="tombol-paket">
+                Tambahkan paket ke estimasi
+              </button>
+              <p class="status" id="status-paket" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="bagian">
+        <div class="wadah">
+          <h2>Alur pengerjaan</h2>
+          <ol class="alur" id="alur"></ol>
+        </div>
+      </section>
+
+      <section class="bagian" id="ketentuan">
+        <div class="wadah sempit">
+          <h2>Ketentuan</h2>
+          <ul class="ketentuan" id="daftar-ketentuan"></ul>
+          <details>
+            <summary>Bagaimana harga dihitung?</summary>
+            <p>
+              Dari perkiraan jam kerja dikali tarif per jam, ditambah biaya
+              operasional dan margin kecil.
+            </p>
+          </details>
+          <details>
+            <summary>Apakah data saya aman?</summary>
+            <p>
+              Data klien dijaga kerahasiaannya dan hanya dipakai untuk keperluan
+              proyek.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <a class="batang-total" id="batang-total" href="#ringkasan" hidden></a>
+
+    <footer>
+      <div class="wadah">
+        <div class="kaki">
+          <div>
+            <img
+              class="logo-kaki"
+              src="img/logo.png"
+              width="900"
+              height="281"
+              alt="titik temu, where data meets decisions"
+            />
+            <p>
+              Jasa konsultasi statistika untuk skripsi, tesis, riset, dan usaha.
+            </p>
+          </div>
+          <div>
+            <h3>Layanan</h3>
+            <ul>
+              <li><a href="#harga" data-buka="analisis">Analisis data</a></li>
+              <li><a href="#harga" data-buka="konsultasi">Konsultasi</a></li>
+              <li><a href="#harga" data-buka="survei">Survei</a></li>
+              <li>
+                <a href="#harga" data-buka="program">Pembuatan program</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Data contoh: ganti dengan data asli sebelum website dipublikasikan.
+             WhatsApp dan email otomatis diganti kalau diisi di js/config.js. -->
+          <div>
+            <h3>Kontak</h3>
+            <ul>
+              <li id="kaki-wa">WhatsApp: 0812-0000-0000</li>
+              <li id="kaki-email">Email: halo@titiktemu.example</li>
+              <li>Instagram: @titiktemu.contoh</li>
+              <li>Jl. Contoh Raya No. 123, Kota Contoh 12345</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Jam layanan</h3>
+            <ul>
+              <li>Senin sampai Jumat: 09.00 – 17.00 WIB</li>
+              <li>Sabtu: 09.00 – 13.00 WIB</li>
+              <li>Minggu dan hari libur: tutup</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hak-cipta">
+          © 2026 titiktemu. Data klien dijaga kerahasiaannya.
+        </p>
+      </div>
+    </footer>
+
+    <noscript
+      ><p class="tanpa-js">
+        Aktifkan JavaScript untuk melihat daftar harga dan memakai kalkulator.
+      </p></noscript
+    >
+
+    <script src="js/config.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>
